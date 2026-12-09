@@ -289,8 +289,8 @@ export default function QuestionnaireForm({
     direction === "forward" ? "animate-step-forward" : "animate-step-backward";
 
   return (
-    <div className="w-full">
-      {/* Mobile & Tablet Stepper Bar (shown below lg: Mobile, iPad Mini, iPad Air, iPad Pro 11" portrait) */}
+    <div className="mx-auto w-full max-w-3xl lg:max-w-none">
+      {/* Mobile & Tablet Stepper Bar (Mobile, iPad Mini 744px, iPad Air 820px, iPad Pro 11" 834px portrait) */}
       <div className="mb-5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4 lg:hidden">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-600 sm:text-sm">
           <span>
@@ -304,7 +304,7 @@ export default function QuestionnaireForm({
             style={{ width: `${progressPercent}%` }}
           />
         </div>
-        <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <div className="no-scrollbar mt-3 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
           {Array.from({ length: totalSteps }).map((_, idx) => {
             const isActive = idx === currentStep;
             const isFilled =
@@ -339,9 +339,9 @@ export default function QuestionnaireForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-        {/* Desktop & iPad Pro Left Stepper Sidebar */}
-        <aside className="hidden lg:col-span-4 lg:block">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-7 xl:gap-8">
+        {/* Desktop & iPad Pro Left Stepper Sidebar (1024px+ including iPad Pro 12.9" & tablet landscape) */}
+        <aside className="hidden min-w-0 lg:col-span-5 lg:block xl:col-span-4">
           <div className="sticky top-24 rounded-3xl border border-slate-200 bg-white p-5 shadow-lg shadow-slate-200/60">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -462,7 +462,7 @@ export default function QuestionnaireForm({
         </aside>
 
         {/* Animated Main Step Card */}
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-7 xl:col-span-8">
           <div
             key={currentStep}
             className={`${animClass} rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/70 sm:p-7 md:p-8`}
